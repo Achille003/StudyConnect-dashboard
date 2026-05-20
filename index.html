@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ビヤックビグウェットアシレフローレント 
+    の生活
+  </title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: white;
+      min-height: 100vh;
+      padding: 20px;
+      transition: 0.3s;
+    }
+
+    body.light {
+      background: #f1f5f9;
+      color: #111827;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .title {
+      font-size: 2.5rem;
+      font-weight: bold;
+    }
+
+    .clock {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #60a5fa;
+    }
+
+    .dark-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .dark-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+
+    body.light .card {
+      background: white;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h2 {
+      margin-bottom: 20px;
+      color: #60a5fa;
+    }
+
+    .todo-input {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .todo-input input {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+    }
+
+    .todo-input button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    li {
+      background: rgba(255,255,255,0.1);
+      margin-bottom: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    body.light li {
+      background: #e2e8f0;
+    }
+
+    li button {
+      background: crimson;
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .timer {
+      text-align: center;
+    }
+
+    .time {
+      font-size: 4rem;
+      margin: 20px 0;
+      font-weight: bold;
+    }
+
+    .timer-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .timer-buttons button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      background: #2563eb;
+      color: white;
+    }
+
+    .quote {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      text-align: center;
+      color: #cbd5e1;
+    }
+
+    body.light .quote {
+      color: #374151;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      opacity: 0.8;
+    }
+
+    @media(max-width: 600px) {
+      .title {
+        font-size: 2rem;
+      }
+
+      .time {
+        font-size: 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <header>
+      <div>
+        <h1 class="title">StudyConnect</h1>
+        <p>Student Productivity Dashboard</p>
+      </div>
+
+      <div class="clock" id="clock">00:00:00</div>
+
+      <button class="dark-btn" onclick="toggleTheme()">
+        Toggle Theme
+      </button>
+    </header>
+
+
+    <div class="dashboard">
+
+      <!-- TODO LIST -->
+      <div class="card">
+        <h2>ToDo List</h2>
+
+        <div class="todo-input">
+          <input type="text" id="taskInput" placeholder="Enter a task...">
+          <button onclick="addTask()">Add</button>
+        </div>
+
+        <ul id="taskList"></ul>
+      </div>
+
+
+      <!-- POMODORO -->
+      <div class="card timer">
+        <h2>Pomodoro Timer</h2>
+
+        <div class="time" id="time">25:00</div>
+
+        <div class="timer-buttons">
+          <button onclick="startTimer()">Start</button>
+          <button onclick="pauseTimer()">Pause</button>
+          <button onclick="resetTimer()">Reset</button>
+        </div>
+      </div>
+
+
+      <!-- QUOTE -->
+      <div class="card">
+        <h2>Motivation</h2>
+
+        <p class="quote" id="quote">
+          “Success is the sum of small efforts repeated day in and day out.”
+        </p>
+      </div>
+
+    </div>
+
+
+    <footer>
+      <p>Made with HTML, CSS & JavaScript</p>
+    </footer>
+
+  </div>
+
+
+  <script>
+
+    // CLOCK
+    function updateClock() {
+      const now = new Date();
+      const time = now.toLocaleTimeString();
+      document.getElementById('clock').innerText = time;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+
+
+    // DARK MODE
+    function toggleTheme() {
+      document.body.classList.toggle('light');
+    }
+
+
+    // TODO LIST
+    function addTask() {
+      const input = document.getElementById('taskInput');
+      const taskText = input.value.trim();
+
+      if(taskText === '') return;
+
+      const li = document.createElement('li');
+
+      li.innerHTML = `
+        ${taskText}
+        <button onclick="this.parentElement.remove()">Delete</button>
+      `;
+
+      document.getElementById('taskList').appendChild(li);
+
+      input.value = '';
+    }
+
+
+    // POMODORO TIMER
+    let timeLeft = 1500;
+    let timer;
+
+    function updateTimerDisplay() {
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+
+      document.getElementById('time').innerText =
+        `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+      if(timer) return;
+
+      timer = setInterval(() => {
+        if(timeLeft > 0) {
+          timeLeft--;
+          updateTimerDisplay();
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      clearInterval(timer);
+      timer = null;
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timeLeft = 1500;
+      updateTimerDisplay();
+    }
+
+    updateTimerDisplay();
+
+
+    // RANDOM QUOTES
+    const quotes = [
+      "Push yourself, because no one else is going to do it for you.",
+      "Success starts with self-discipline.",
+      "Dream big. Start small. Act now.",
+      "Focus on progress, not perfection.",
+      "Great things never come from comfort zones."
+    ];
+
+    function randomQuote() {
+      const random = Math.floor(Math.random() * quotes.length);
+      document.getElementById('quote').innerText = quotes[random];
+    }
+
+    setInterval(randomQuote, 5000);
+
+  </script>
+
+</body>
+</html>
+```
